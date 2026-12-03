@@ -8,9 +8,32 @@ import { Logo } from '../components/Logo';
 import { useAudioPlayer } from '../context/AudioPlayerContext';
 import type { ContentItem, SubscriptionPlan } from '../types/domain';
 
-function formatToman(amount: number) {
-  return `${amount.toLocaleString('en-US')} T`;
+function formatCompactMonthlyToman(plan: SubscriptionPlan) {
+  const months = Math.max(1, Math.round(plan.durationDays / 30));
+  const perMonth = plan.priceToman / months;
+  const compact = perMonth >= 1000 ? Math.round(perMonth / 1000) : Math.round(perMonth);
+  return compact.toLocaleString('en-US');
 }
+
+const FAQ_ITEMS = [
+  {
+    q: 'How does offline listening work on the metro or without internet?',
+    a: 'Tap the download icon on any book or audiobook chapter while on Wi-Fi. Learningo caches the audio and Persian glossary directly inside your browser storage on iOS and Android so playback and word lookup work with zero mobile data.',
+    defaultOpen: true,
+  },
+  {
+    q: 'Do I need a VPN or App Store account to use Learningo?',
+    a: 'No. Learningo is hosted on local Iranian servers and runs as an installable web app on iOS Safari, Android Chrome, and desktop—no VPN or foreign app store required.',
+  },
+  {
+    q: 'How do I pay in Toman and can I cancel anytime?',
+    a: 'You can pay with any Iranian Shetab bank card via Zarinpal. Your 7-day free trial starts immediately after SMS or Google sign-in, and you can cancel renewal in one tap from your Profile tab.',
+  },
+  {
+    q: 'How much storage do offline books and audiobooks use?',
+    a: 'A full graded e-book uses under 2 MB, and a typical 1-hour audiobook chapter uses around 25 MB. You can clear finished downloads anytime from Profile → Offline downloads.',
+  },
+];
 
 export function LandingPage() {
   const navigate = useNavigate();
@@ -58,6 +81,9 @@ export function LandingPage() {
             </a>
             <a href="#subscription" className="hover:text-light-primary transition-colors duration-state">
               Subscription
+            </a>
+            <a href="#faq" className="hover:text-light-primary transition-colors duration-state">
+              FAQ
             </a>
             <Link to="/admin" className="hover:text-light-primary transition-colors duration-state">
               Admin CMS
@@ -370,71 +396,79 @@ export function LandingPage() {
         </section>
 
         {/* Subscription Plans */}
-        <section id="subscription" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
+        <section id="subscription" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="font-display text-headline-lg-mobile sm:text-headline-lg text-light-primary">
               Simple Toman subscription plans
             </h2>
             <p className="text-body-lg text-light-on-surface-variant">
-              Start with a 7-day free trial. Pay securely with any Iranian Shetab bank card via ZarinPal.
+              Pay securely with any Iranian Shetab bank card. Cancel anytime.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-6 items-stretch">
             {plans.map((plan) => {
               const isHighlighted = plan.billingCycle === 'annual';
+              const compactPrice = formatCompactMonthlyToman(plan);
               return (
-                <div
+                <article
                   key={plan.id}
-                  className={`rounded-xl p-6 flex flex-col justify-between border ${
+                  className={`rounded-lg p-7 flex flex-col justify-between gap-6 bg-light-surface-container-lowest ${
                     isHighlighted
-                      ? 'bg-light-primary text-light-on-primary border-light-primary'
-                      : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant'
+                      ? 'border-2 border-light-primary'
+                      : 'border border-light-outline-variant'
                   }`}
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-headline-md">{plan.name}</h3>
-                      {plan.badge && (
-                        <span
-                          className={`text-label-sm px-2.5 py-0.5 rounded-full font-semibold ${
-                            isHighlighted
-                              ? 'bg-brand-teal text-white'
-                              : 'bg-light-secondary-container text-light-on-secondary-container'
-                          }`}
-                        >
+                      <h3 className="font-display text-title-lg text-light-on-surface">{plan.name}</h3>
+                      {plan.badge ? (
+                        <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-semibold">
                           {plan.badge}
                         </span>
+                      ) : (
+                        <span className="text-label-sm text-light-on-surface-variant">Flexible</span>
                       )}
                     </div>
 
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-mono text-3xl font-bold">
-                        {formatToman(plan.priceToman)}
-                      </span>
-                      {plan.originalPriceToman && (
+                    <div className="space-y-1">
+                      <div className="flex items-baseline gap-1.5">
                         <span
-                          className={`font-mono text-body-md line-through ${
-                            isHighlighted ? 'text-white/60' : 'text-light-outline'
+                          className={`font-display text-title-lg ${
+                            isHighlighted ? 'text-light-primary' : 'text-light-on-surface-variant'
                           }`}
                         >
-                          {formatToman(plan.originalPriceToman)}
+                          T
                         </span>
+                        <span
+                          className={`font-display text-headline-lg-mobile md:text-headline-lg tabular-nums ${
+                            isHighlighted ? 'text-light-primary' : 'text-light-on-surface'
+                          }`}
+                        >
+                          {compactPrice}
+                        </span>
+                        <span className="text-body-md text-light-on-surface-variant">/ mo</span>
+                      </div>
+                      {plan.billingCycle === 'annual' && (
+                        <p className="text-label-sm text-light-on-surface-variant">
+                          Billed annually • 7-day free trial included
+                        </p>
+                      )}
+                      {plan.billingCycle === 'quarterly' && (
+                        <p className="text-label-sm text-light-on-surface-variant">
+                          Billed every 3 months
+                        </p>
                       )}
                     </div>
 
-                    <ul className="space-y-2.5 pt-2 text-body-md">
+                    <ul className="space-y-2.5 pt-1 text-body-md text-light-on-surface-variant">
                       {plan.features.map((f) => (
                         <li key={f} className="flex items-start gap-2">
                           <Icon
-                            name="check"
-                            className={`text-[18px] mt-0.5 shrink-0 ${
-                              isHighlighted ? 'text-light-secondary-container' : 'text-light-secondary'
-                            }`}
+                            name="check_circle"
+                            className="text-[18px] mt-0.5 shrink-0 text-light-secondary"
                           />
-                          <span className={isHighlighted ? 'text-white/90' : 'text-light-on-surface-variant'}>
-                            {f}
-                          </span>
+                          <span>{f}</span>
                         </li>
                       ))}
                     </ul>
@@ -442,17 +476,53 @@ export function LandingPage() {
 
                   <Link
                     to="/signin"
-                    className={`mt-6 w-full inline-flex items-center justify-center px-5 py-3 rounded-full text-label-lg transition-colors duration-state ${
+                    className={`w-full inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] rounded-full text-label-lg transition-colors duration-state ${
                       isHighlighted
-                        ? 'bg-brand-teal hover:bg-light-secondary text-white'
-                        : 'bg-light-primary hover:bg-brand-navy text-light-on-primary'
+                        ? 'bg-light-primary hover:bg-brand-navy text-light-on-primary'
+                        : 'bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low'
                     }`}
                   >
-                    Start 7-day free trial
+                    {isHighlighted ? 'Start 7-day free trial' : `Choose ${plan.name.toLowerCase()}`}
                   </Link>
-                </div>
+                </article>
               );
             })}
+          </div>
+        </section>
+
+        {/* Offline & Subscription FAQ */}
+        <section
+          id="faq"
+          className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-4 space-y-8"
+        >
+          <div className="text-center space-y-2">
+            <h2 className="font-display text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">
+              Offline &amp; subscription FAQ
+            </h2>
+            <p className="text-body-lg text-light-on-surface-variant max-w-prose mx-auto">
+              Everything you need to know about listening offline, installing on iOS or Android, and Shetab billing.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {FAQ_ITEMS.map((item) => (
+              <details
+                key={item.q}
+                open={item.defaultOpen}
+                className="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5"
+              >
+                <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden font-display text-title-md text-light-on-surface flex items-center justify-between gap-4">
+                  <span>{item.q}</span>
+                  <Icon
+                    name="expand_more"
+                    className="text-[22px] text-light-secondary shrink-0 transition-transform duration-state group-open:rotate-180"
+                  />
+                </summary>
+                <p className="pt-3 text-body-md text-light-on-surface-variant leading-relaxed">
+                  {item.a}
+                </p>
+              </details>
+            ))}
           </div>
         </section>
       </main>
