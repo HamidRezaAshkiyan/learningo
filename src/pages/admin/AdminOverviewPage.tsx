@@ -50,10 +50,10 @@ export function AdminOverviewPage({ catalogOnly = false }: { catalogOnly?: boole
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-headline-lg-mobile sm:text-headline-md text-light-primary">
-            {catalogOnly ? 'Books & Audiobooks Catalog' : 'Catalog & Subscription Overview'}
+            {catalogOnly ? 'فهرست کتاب‌ها و کتاب‌های صوتی' : 'نمای کلی کاتالوگ و اشتراک‌ها'}
           </h1>
           <p className="text-body-md text-light-on-surface-variant mt-1">
-            Manage graded book summaries, bilingual audio tracks, transcripts, and upcoming courses.
+            مدیریت خلاصه کتاب‌ها، فایل‌های صوتی دوزبانه، متن‌های تعاملی و دوره‌های آینده.
           </p>
         </div>
         <Link
@@ -61,7 +61,7 @@ export function AdminOverviewPage({ catalogOnly = false }: { catalogOnly?: boole
           className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-navy text-light-on-primary text-label-lg shrink-0 transition-colors duration-state"
         >
           <Icon name="add" className="text-[20px]" />
-          <span>Add new title</span>
+          <span>افزودن عنوان جدید</span>
         </Link>
       </div>
 
@@ -70,27 +70,27 @@ export function AdminOverviewPage({ catalogOnly = false }: { catalogOnly?: boole
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
-              label: 'Active Subscribers',
-              value: `${(14815 + activeLearners).toLocaleString('en-US')}`,
-              delta: '+12.4%',
+              label: 'مشترکین فعال',
+              value: `${(14815 + activeLearners).toLocaleString('fa-IR')}`,
+              delta: '+۱۲.۴٪',
               icon: 'group',
             },
             {
-              label: 'Monthly Revenue',
-              value: '2.4B T',
-              delta: '+8.1%',
+              label: 'درآمد ماهانه',
+              value: '۲.۴ میلیارد',
+              delta: '+۸.۱٪',
               icon: 'payments',
             },
             {
-              label: 'Published Titles',
+              label: 'عناوین منتشرشده',
               value: `${publishedCount}`,
-              delta: `${audioCount} audio`,
+              delta: `${audioCount} صوتی`,
               icon: 'auto_stories',
             },
             {
-              label: 'Avg. Daily Study',
-              value: '24 min',
-              delta: '+3m',
+              label: 'میانگین مطالعه روزانه',
+              value: '۲۴ دقیقه',
+              delta: '+۳ دقیقه',
               icon: 'schedule',
             },
           ].map((kpi) => (
@@ -103,8 +103,8 @@ export function AdminOverviewPage({ catalogOnly = false }: { catalogOnly?: boole
                 <Icon name={kpi.icon} className="text-[20px] text-brand-teal" />
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <p className="font-mono text-2xl font-bold text-light-primary">{kpi.value}</p>
-                <span className="font-mono text-label-sm font-semibold px-2 py-0.5 rounded-full bg-light-secondary-container/60 text-light-on-secondary-container">
+                <p className="font-display text-2xl font-bold text-light-primary">{kpi.value}</p>
+                <span className="text-label-sm font-semibold px-2 py-0.5 rounded-full bg-light-secondary-container/60 text-light-on-secondary-container">
                   {kpi.delta}
                 </span>
               </div>
@@ -119,11 +119,11 @@ export function AdminOverviewPage({ catalogOnly = false }: { catalogOnly?: boole
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                ['ALL', `All (${books.filter((b) => b.status !== 'archived').length})`],
-                ['AUDIO', 'Audiobooks'],
-                ['EBOOK', 'E-books'],
-                ['COURSE', 'Courses'],
-                ['DRAFT', 'Drafts'],
+                ['ALL', `همه (${books.filter((b) => b.status !== 'archived').length})`],
+                ['AUDIO', 'کتاب صوتی'],
+                ['EBOOK', 'کتاب الکترونیک'],
+                ['COURSE', 'دوره‌ها'],
+                ['DRAFT', 'پیش‌نویس'],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -143,14 +143,14 @@ export function AdminOverviewPage({ catalogOnly = false }: { catalogOnly?: boole
 
           <search className="w-full md:w-64">
             <label htmlFor="admin-catalog-search" className="sr-only">
-              Search catalog
+              جستجو در فهرست کتاب‌ها
             </label>
             <input
               id="admin-catalog-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search title or author…"
+              placeholder="جستجوی عنوان یا نویسنده…"
               className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low px-4 py-1.5 text-body-md focus:bg-white focus:border-brand-teal focus:ring-0"
             />
           </search>
@@ -159,17 +159,17 @@ export function AdminOverviewPage({ catalogOnly = false }: { catalogOnly?: boole
         <div
           tabIndex={0}
           role="region"
-          aria-label="Books and audiobooks catalog"
+          aria-label="فهرست کتاب‌ها و کتاب‌های صوتی"
           className="learningo-table-wrapper"
         >
-          <table className="w-full text-left border-collapse">
+          <table className="w-full text-right border-collapse">
             <thead>
               <tr className="bg-light-surface-container-low border-b border-light-outline-variant/60 text-label-sm text-light-on-surface-variant">
-                <th className="py-3 px-4 font-semibold">Title</th>
-                <th className="py-3 px-4 font-semibold">Type &amp; Level</th>
-                <th className="py-3 px-4 font-semibold">Components</th>
-                <th className="py-3 px-4 font-semibold">Status</th>
-                <th className="py-3 px-4 font-semibold text-right">Actions</th>
+                <th className="py-3 px-4 font-semibold">عنوان</th>
+                <th className="py-3 px-4 font-semibold">نوع و سطح</th>
+                <th className="py-3 px-4 font-semibold">اجزای آموزشی</th>
+                <th className="py-3 px-4 font-semibold">وضعیت</th>
+                <th className="py-3 px-4 font-semibold text-left">عملیات</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-light-surface-container text-body-md">
@@ -179,7 +179,10 @@ export function AdminOverviewPage({ catalogOnly = false }: { catalogOnly?: boole
                     <div className="flex items-center gap-3">
                       <BookCover book={book} size="xs" />
                       <div className="min-w-0">
-                        <p className="font-semibold text-light-primary truncate max-w-[220px]">
+                        <p
+                          dir="ltr"
+                          className="text-right font-english font-semibold text-light-primary truncate max-w-[220px]"
+                        >
                           {book.title}
                         </p>
                         <p className="text-label-sm text-light-on-surface-variant">
@@ -190,48 +193,53 @@ export function AdminOverviewPage({ catalogOnly = false }: { catalogOnly?: boole
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-label-sm font-semibold px-2 py-0.5 rounded bg-light-secondary-container/70 text-light-on-secondary-container">
+                      <span
+                        dir="ltr"
+                        className="font-mono text-label-sm font-semibold px-2 py-0.5 rounded bg-light-secondary-container/70 text-light-on-secondary-container"
+                      >
                         {book.level}
                       </span>
                       <span className="text-label-sm text-light-on-surface-variant">
-                        {book.contentType === 'course' ? 'Course' : 'Book'}
+                        {book.contentType === 'course' ? 'دوره' : 'کتاب'}
                       </span>
                     </div>
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
-                    <div className="flex items-center gap-2 text-label-sm font-mono text-light-on-surface-variant">
-                      <span title="English Audio">{book.audioDuration}</span>
+                    <div className="flex items-center gap-2 text-label-sm text-light-on-surface-variant">
+                      <span dir="ltr" className="font-mono">
+                        {book.audioDuration}
+                      </span>
                       <span>•</span>
-                      <span>{book.chapters.length} ch</span>
+                      <span>{book.chapters.length} فصل</span>
                       <span>•</span>
-                      <span>{book.exercises.length} quiz</span>
+                      <span>{book.exercises.length} سوال</span>
                     </div>
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
                     <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-semibold capitalize ${
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-semibold ${
                         book.status === 'published'
                           ? 'bg-light-secondary-container/60 text-light-on-secondary-container'
                           : 'bg-light-surface-container text-light-on-surface-variant'
                       }`}
                     >
-                      {book.status}
+                      {book.status === 'published' ? 'منتشرشده' : 'پیش‌نویس'}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 whitespace-nowrap text-right">
+                  <td className="py-3.5 px-4 whitespace-nowrap text-left">
                     <div className="inline-flex items-center gap-2">
                       <Link
                         to={`/admin/titles/${book.id}/edit`}
                         className="px-3 py-1 rounded-full border border-light-outline-variant hover:border-brand-teal text-label-sm font-semibold text-light-primary"
                       >
-                        Edit
+                        ویرایش
                       </Link>
                       <button
                         type="button"
                         onClick={() => handleArchive(book.id)}
                         className="px-2.5 py-1 rounded-full text-label-sm text-light-outline hover:text-light-error hover:bg-light-error-container/40"
                       >
-                        Archive
+                        بایگانی
                       </button>
                     </div>
                   </td>

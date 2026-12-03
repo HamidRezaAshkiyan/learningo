@@ -49,7 +49,7 @@ export function AdminNewTitlePage() {
       level,
       description:
         description.trim() ||
-        'Simplified English summary with audio narration, Persian dictionary, and practice quiz.',
+        'خلاصه سطح‌بندی‌شده انگلیسی همراه با فایل صوتی، دیکشنری فارسی و آزمون.',
       audioDuration,
       pages,
       coverGradient,
@@ -84,7 +84,7 @@ export function AdminNewTitlePage() {
         {
           id: `q-${Date.now()}`,
           type: 'true_false',
-          prompt: `True or False: ${title} is available with interactive Persian dictionary support.`,
+          prompt: `True or False: ${title} includes interactive Persian dictionary support.`,
           options: ['True', 'False'],
           correctIndex: 0,
           explanation: 'Every Learningo title includes clickable words and Persian meanings.',
@@ -106,17 +106,17 @@ export function AdminNewTitlePage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin"
-            aria-label="Back to admin catalog"
+            aria-label="بازگشت به فهرست کتاب‌ها"
             className="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center text-light-primary hover:bg-light-surface-container-low"
           >
-            <Icon name="arrow_back" />
+            <Icon name="arrow_forward" />
           </Link>
           <div>
             <h1 className="font-display text-headline-md text-light-primary">
-              Add New Book or Audiobook
+              افزودن کتاب یا کتاب صوتی جدید
             </h1>
             <p className="text-body-md text-light-on-surface-variant">
-              Create a new Book Summary or modular Course item wired directly to the catalog API.
+              ایجاد خلاصه کتاب یا دوره جدید متصل به API کاتالوگ لرنینگو.
             </p>
           </div>
         </div>
@@ -128,49 +128,49 @@ export function AdminNewTitlePage() {
             onClick={() => handleSave('draft')}
             className="px-4 py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-label-lg text-light-primary disabled:opacity-50"
           >
-            Save as draft
+            ذخیره پیش‌نویس
           </button>
           <button
             type="submit"
             disabled={saving || !title.trim()}
             className="px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-navy text-light-on-primary text-label-lg disabled:opacity-50"
           >
-            {saving ? 'Publishing…' : 'Publish title'}
+            {saving ? 'در حال انتشار…' : 'انتشار عنوان'}
           </button>
         </div>
       </div>
 
       <div className="grid lg:grid-cols-12 gap-6">
-        {/* Left Form Columns */}
         <div className="lg:col-span-8 space-y-6">
-          {/* Title Details */}
           <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 space-y-4">
-            <h2 className="font-display text-title-lg text-light-primary">Title Details</h2>
+            <h2 className="font-display text-title-lg text-light-primary">مشخصات عنوان</h2>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="new-title" className="block text-label-lg text-light-on-surface mb-1">
-                  Title <span className="text-light-error">*</span>
+                  عنوان انگلیسی <span className="text-light-error">*</span>
                 </label>
                 <input
                   id="new-title"
+                  dir="ltr"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Thinking, Fast and Slow"
-                  className="w-full rounded-md border border-light-outline-variant px-3 py-2 text-body-md focus:border-brand-teal focus:ring-0"
+                  className="w-full text-left font-english rounded-md border border-light-outline-variant px-3 py-2 text-body-md focus:border-brand-teal focus:ring-0"
                 />
               </div>
               <div>
                 <label htmlFor="new-author" className="block text-label-lg text-light-on-surface mb-1">
-                  Author / Instructor
+                  نویسنده / مدرس
                 </label>
                 <input
                   id="new-author"
+                  dir="ltr"
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
                   placeholder="e.g. Daniel Kahneman"
-                  className="w-full rounded-md border border-light-outline-variant px-3 py-2 text-body-md focus:border-brand-teal focus:ring-0"
+                  className="w-full text-left font-english rounded-md border border-light-outline-variant px-3 py-2 text-body-md focus:border-brand-teal focus:ring-0"
                 />
               </div>
             </div>
@@ -178,7 +178,7 @@ export function AdminNewTitlePage() {
             <div className="grid sm:grid-cols-3 gap-4">
               <div>
                 <label htmlFor="new-type" className="block text-label-lg text-light-on-surface mb-1">
-                  Content Type
+                  نوع محتوا
                 </label>
                 <select
                   id="new-type"
@@ -186,13 +186,13 @@ export function AdminNewTitlePage() {
                   onChange={(e) => setContentType(e.target.value as ContentType)}
                   className="w-full rounded-md border border-light-outline-variant px-3 py-2 text-body-md focus:border-brand-teal focus:ring-0"
                 >
-                  <option value="book_summary">Book Summary</option>
-                  <option value="course">Educational Course</option>
+                  <option value="book_summary">خلاصه کتاب</option>
+                  <option value="course">دوره آموزشی</option>
                 </select>
               </div>
               <div>
                 <label htmlFor="new-category" className="block text-label-lg text-light-on-surface mb-1">
-                  Category
+                  دسته‌بندی
                 </label>
                 <select
                   id="new-category"
@@ -209,10 +209,11 @@ export function AdminNewTitlePage() {
               </div>
               <div>
                 <label htmlFor="new-level" className="block text-label-lg text-light-on-surface mb-1">
-                  CEFR Level
+                  سطح زبان (CEFR)
                 </label>
                 <select
                   id="new-level"
+                  dir="ltr"
                   value={level}
                   onChange={(e) => setLevel(e.target.value as CefrLevel)}
                   className="w-full rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md focus:border-brand-teal focus:ring-0"
@@ -228,84 +229,85 @@ export function AdminNewTitlePage() {
 
             <div>
               <label htmlFor="new-desc" className="block text-label-lg text-light-on-surface mb-1">
-                Short Description
+                توضیح کوتاه
               </label>
               <textarea
                 id="new-desc"
                 rows={3}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Describe what learners will gain in both knowledge and English fluency…"
+                placeholder="توضیح دهید زبان‌آموز از این کتاب چه مهارت‌ها و واژگانی یاد می‌گیرد…"
                 className="w-full rounded-md border border-light-outline-variant px-3 py-2 text-body-md focus:border-brand-teal focus:ring-0"
               />
             </div>
           </section>
 
-          {/* Content Files & Transcript */}
           <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 space-y-4">
             <h2 className="font-display text-title-lg text-light-primary">
-              Content Files &amp; First Chapter
+              فایل‌های محتوا و فصل اول
             </h2>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="new-duration" className="block text-label-lg text-light-on-surface mb-1">
-                  Audio Duration
+                  مدت زمان صوت
                 </label>
                 <input
                   id="new-duration"
+                  dir="ltr"
                   value={audioDuration}
                   onChange={(e) => setAudioDuration(e.target.value)}
-                  className="w-full rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
+                  className="w-full text-left rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
                 />
               </div>
               <div>
                 <label htmlFor="new-pages" className="block text-label-lg text-light-on-surface mb-1">
-                  E-book Pages
+                  تعداد صفحات کتاب
                 </label>
                 <input
                   id="new-pages"
+                  dir="ltr"
                   type="number"
                   value={pages}
                   onChange={(e) => setPages(Number(e.target.value))}
-                  className="w-full rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
+                  className="w-full text-left rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
                 />
               </div>
             </div>
 
             <div>
               <label htmlFor="new-ch-title" className="block text-label-lg text-light-on-surface mb-1">
-                Chapter 1 Heading
+                عنوان فصل اول (انگلیسی)
               </label>
               <input
                 id="new-ch-title"
+                dir="ltr"
                 value={chapterTitle}
                 onChange={(e) => setChapterTitle(e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant px-3 py-2 text-body-md"
+                className="w-full text-left font-english rounded-md border border-light-outline-variant px-3 py-2 text-body-md"
               />
             </div>
 
             <div>
               <label htmlFor="new-transcript" className="block text-label-lg text-light-on-surface mb-1">
-                English Transcript (words automatically become clickable dictionary tokens)
+                متن انگلیسی (تمام واژگان به‌صورت خودکار به دیکشنری فارسی متصل می‌شوند)
               </label>
               <textarea
                 id="new-transcript"
+                dir="ltr"
                 rows={4}
                 value={transcript}
                 onChange={(e) => setTranscript(e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant px-3 py-2 text-body-md"
+                className="w-full text-left font-english rounded-md border border-light-outline-variant px-3 py-2 text-body-md"
               />
             </div>
 
             <div>
               <label htmlFor="new-fa-summary" className="block text-label-lg text-light-on-surface mb-1">
-                Bilingual Teaching Persian Summary (RTL)
+                خلاصه فارسی درس دوزبانه
               </label>
               <textarea
                 id="new-fa-summary"
-                dir="rtl"
-                lang="fa"
                 rows={2}
                 value={summaryFa}
                 onChange={(e) => setSummaryFa(e.target.value)}
@@ -315,10 +317,9 @@ export function AdminNewTitlePage() {
           </section>
         </div>
 
-        {/* Right Sidebar: Cover Preview & Learning Features */}
         <div className="lg:col-span-4 space-y-6">
           <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 space-y-4">
-            <h2 className="font-display text-title-lg text-light-primary">Cover Art</h2>
+            <h2 className="font-display text-title-lg text-light-primary">تصویر جلد</h2>
             <div className="flex justify-center">
               <BookCover
                 size="lg"
@@ -337,7 +338,7 @@ export function AdminNewTitlePage() {
                 <button
                   key={idx}
                   type="button"
-                  aria-label={`Select cover palette ${idx + 1}`}
+                  aria-label={`انتخاب رنگ جلد ${idx + 1}`}
                   onClick={() => setCoverGradient(grad)}
                   style={{ background: `linear-gradient(135deg, ${grad[0]}, ${grad[1]})` }}
                   className={`w-8 h-8 rounded-full border-2 ${
@@ -349,18 +350,18 @@ export function AdminNewTitlePage() {
           </section>
 
           <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 space-y-3">
-            <h2 className="font-display text-title-lg text-light-primary">Learning Features</h2>
+            <h2 className="font-display text-title-lg text-light-primary">امکانات آموزشی</h2>
             {[
-              { id: 'feat-audio', label: 'English Narration Audio', checked: hasAudio, set: setHasAudio },
+              { id: 'feat-audio', label: 'فایل صوتی انگلیسی', checked: hasAudio, set: setHasAudio },
               {
                 id: 'feat-bilingual',
-                label: 'Bilingual Teaching (EN + FA)',
+                label: 'آموزش دوزبانه (فارسی + EN)',
                 checked: hasBilingualTeaching,
                 set: setHasBilingualTeaching,
               },
               {
                 id: 'feat-quiz',
-                label: 'Interactive Exercises & Quiz',
+                label: 'آزمون و تمرین تعاملی',
                 checked: hasExercises,
                 set: setHasExercises,
               },

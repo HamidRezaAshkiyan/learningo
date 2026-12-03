@@ -36,7 +36,6 @@ export function InteractiveTranscript({
     setLoading(false);
   };
 
-  // Load initial word if provided (e.g. for landing page or books preview demo)
   const [initialized, setInitialized] = useState(false);
   if (initialSelectedWord && !initialized) {
     setInitialized(true);
@@ -48,10 +47,13 @@ export function InteractiveTranscript({
 
   return (
     <div className="space-y-4">
+      {/* English passage is explicitly LTR for natural reading */}
       <p
-        className={`${
+        dir="ltr"
+        lang="en"
+        className={`text-left font-english ${
           compact ? 'text-[15px] leading-7' : 'text-[17px] leading-8'
-        } text-light-on-surface font-body`}
+        } text-light-on-surface`}
       >
         {tokens.map((token, idx) => {
           if (/^\s+$/.test(token)) return <span key={idx}>{token}</span>;
@@ -75,54 +77,53 @@ export function InteractiveTranscript({
         })}
       </p>
 
-      {/* Compact Dictionary Popup Card */}
+      {/* Compact Dictionary Popup Card (RTL Persian chrome + LTR English word/IPA) */}
       {(loading || entry) && (
         <div
+          dir="rtl"
           role="region"
           aria-live="polite"
-          aria-label="Interactive Persian dictionary"
+          aria-label="دیکشنری تعاملی فارسی"
           className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 shadow-sm"
         >
           {loading ? (
             <div className="flex items-center gap-2 text-body-md text-light-on-surface-variant">
               <Icon name="translate" className="text-brand-teal animate-pulse" />
-              <span>Looking up “{selectedWord}”…</span>
+              <span>در حال جستجوی واژه «{selectedWord}»…</span>
             </div>
           ) : entry ? (
             <div className="space-y-2.5">
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h4 className="font-display text-title-lg text-light-primary capitalize">
-                      {entry.word}
-                    </h4>
-                    {entry.ipa && (
-                      <span className="font-mono text-mono-md text-light-on-surface-variant">
-                        {entry.ipa}
-                      </span>
-                    )}
-                    <span className="text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
-                      {entry.partOfSpeech}
+                <div className="flex items-center gap-2 flex-wrap" dir="ltr">
+                  <h4 className="font-english font-bold text-title-lg text-light-primary capitalize">
+                    {entry.word}
+                  </h4>
+                  {entry.ipa && (
+                    <span className="font-mono text-mono-md text-light-on-surface-variant">
+                      {entry.ipa}
                     </span>
-                  </div>
+                  )}
+                  <span className="text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    {entry.partOfSpeech}
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => speakPronunciation(entry.word, entry.audioUrl)}
-                    title="Listen to pronunciation"
+                    title="پخش تلفظ واژه"
                     className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-primary text-label-sm transition-colors duration-state"
                   >
                     <Icon name="volume_up" className="text-[18px] text-brand-teal" />
-                    <span>Listen</span>
+                    <span>تلفظ</span>
                   </button>
                   <button
                     type="button"
                     onClick={() =>
                       saved ? removeWord(entry.word) : saveWord(entry, bookTitle)
                     }
-                    title={saved ? 'Remove from flashcards' : 'Save to Persian flashcards'}
+                    title={saved ? 'حذف از فلش‌کارت‌ها' : 'ذخیره در فلش‌کارت‌های فارسی'}
                     className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-label-sm transition-colors duration-state ${
                       saved
                         ? 'bg-light-secondary-container text-light-on-secondary-container'
@@ -134,7 +135,7 @@ export function InteractiveTranscript({
                       filled={saved}
                       className="text-[17px]"
                     />
-                    <span>{saved ? 'Saved' : 'Save'}</span>
+                    <span>{saved ? 'ذخیره شد' : 'ذخیره'}</span>
                   </button>
                   <button
                     type="button"
@@ -142,7 +143,7 @@ export function InteractiveTranscript({
                       setEntry(null);
                       setSelectedWord(null);
                     }}
-                    aria-label="Close dictionary popup"
+                    aria-label="بستن دیکشنری"
                     className="p-1 rounded-full text-light-outline hover:bg-light-surface-container"
                   >
                     <Icon name="close" className="text-[18px]" />
@@ -151,21 +152,23 @@ export function InteractiveTranscript({
               </div>
 
               {/* Persian Meaning (RTL) */}
-              <div
-                dir="rtl"
-                lang="fa"
-                className="flex items-center gap-2 flex-wrap rounded-md bg-light-surface-container-low px-3 py-2 border border-light-outline-variant/60"
-              >
+              <div className="flex items-center gap-2 flex-wrap rounded-md bg-light-surface-container-low px-3 py-2 border border-light-outline-variant/60">
                 <span className="text-label-sm text-light-secondary font-semibold">معنی فارسی:</span>
                 <span className="text-[15px] font-semibold text-light-primary">
                   {entry.persian.join('، ')}
                 </span>
               </div>
 
-              <p className="text-body-md text-light-on-surface">{entry.definition}</p>
+              <p dir="ltr" lang="en" className="text-left font-english text-body-md text-light-on-surface">
+                {entry.definition}
+              </p>
 
               {entry.example && (
-                <p className="text-body-md italic text-light-on-surface-variant border-l-2 border-brand-teal pl-3">
+                <p
+                  dir="ltr"
+                  lang="en"
+                  className="text-left font-english text-body-md italic text-light-on-surface-variant border-l-2 border-brand-teal pl-3"
+                >
                   “{entry.example}”
                 </p>
               )}

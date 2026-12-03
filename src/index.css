@@ -2,9 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Dastkhat';
+  src: url('./assets/fonts/dastkhat/Dastkhat-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dastkhat FaNum';
+  src: url('./assets/fonts/dastkhat/DastkhatFaNum-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dastkhat Mono';
+  src: url('./assets/fonts/dastkhat/DastkhatMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    direction: rtl;
+  }
+
+  body {
+    font-family: 'Dastkhat FaNum', 'Dastkhat', Tahoma, sans-serif;
   }
 
   .material-symbols-outlined {
@@ -24,8 +53,9 @@
     font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
   }
 
-  [lang='fa'] {
-    font-family: 'Vazirmatn', Tahoma, sans-serif;
+  [lang='en'] {
+    font-family: 'Dastkhat', system-ui, sans-serif;
+    direction: ltr;
   }
 }
 
@@ -36,12 +66,13 @@
   container-type: inline-size;
 }
 
-/* Smooth custom range slider for audio players */
+/* Smooth custom range slider for audio players (always LTR for playback progress) */
 input[type='range'].learningo-range {
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
   cursor: pointer;
+  direction: ltr;
 }
 
 input[type='range'].learningo-range::-webkit-slider-runnable-track {
@@ -66,7 +97,6 @@ input[type='range'].learningo-range::-webkit-slider-thumb:hover {
   transform: scale(1.15);
 }
 
-/* Native dialog backdrop */
 dialog.learningo-dialog::backdrop {
   background: rgba(0, 24, 66, 0.45);
 }

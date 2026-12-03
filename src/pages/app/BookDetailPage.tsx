@@ -21,7 +21,6 @@ export function BookDetailPage() {
     trackType,
     isPlaying,
     currentTime,
-    duration,
     playbackRate,
     playBook,
     togglePlay,
@@ -44,9 +43,9 @@ export function BookDetailPage() {
   if (!book) {
     return (
       <div className="py-12 text-center space-y-3">
-        <p className="text-body-lg text-light-on-surface-variant">Loading title…</p>
+        <p className="text-body-lg text-light-on-surface-variant">در حال بارگذاری کتاب…</p>
         <Link to="/app/books" className="text-label-lg text-light-secondary hover:underline">
-          ← Back to Books
+          بازگشت به کتاب‌ها
         </Link>
       </div>
     );
@@ -83,8 +82,8 @@ export function BookDetailPage() {
         to="/app/books"
         className="inline-flex items-center gap-1 text-label-sm font-semibold text-light-on-surface-variant hover:text-light-primary"
       >
-        <Icon name="arrow_back" className="text-[16px]" />
-        <span>Back to Books</span>
+        <Icon name="arrow_forward" className="text-[16px]" />
+        <span>بازگشت به کتاب‌ها</span>
       </Link>
 
       {/* Book Header */}
@@ -93,17 +92,26 @@ export function BookDetailPage() {
           <BookCover book={book} size="sm" />
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container">
+              <span
+                dir="ltr"
+                className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container"
+              >
                 CEFR {book.level}
               </span>
               <span className="text-label-sm text-light-on-surface-variant">{book.category}</span>
             </div>
-            <h1 className="font-display text-title-lg text-light-primary leading-snug">
+            <h1
+              dir="ltr"
+              className="text-right font-english font-bold text-title-lg text-light-primary leading-snug"
+            >
               {book.title}
             </h1>
             <p className="text-body-md text-light-on-surface-variant">{book.author}</p>
-            <p className="font-mono text-[11px] text-light-outline">
-              {book.audioDuration} audio • {book.readingMinutes}m read
+            <p className="text-[11px] text-light-outline">
+              <span dir="ltr" className="font-mono inline-block">
+                {book.audioDuration}
+              </span>{' '}
+              صوتی • مطالعه {book.readingMinutes} دقیقه‌ای
             </p>
           </div>
         </div>
@@ -111,17 +119,15 @@ export function BookDetailPage() {
         {/* Independent 4-Pillar Progress Summary */}
         <div className="grid grid-cols-4 gap-2 pt-2 border-t border-light-surface-container">
           {[
-            { label: 'Listen', pct: progress.audioPercent },
-            { label: 'Read', pct: progress.transcriptPercent },
-            { label: 'Learn', pct: progress.teachingPercent },
-            { label: 'Practice', pct: progress.exercisesPercent },
+            { label: 'شنیدن', pct: progress.audioPercent },
+            { label: 'خواندن', pct: progress.transcriptPercent },
+            { label: 'آموزش', pct: progress.teachingPercent },
+            { label: 'تمرین', pct: progress.exercisesPercent },
           ].map((item) => (
             <div key={item.label} className="text-center space-y-1">
               <p className="text-[11px] text-light-on-surface-variant font-medium">{item.label}</p>
-              <p className="font-mono text-label-sm font-semibold text-light-primary">
-                {item.pct}%
-              </p>
-              <div className="h-1 rounded-full bg-light-surface-container overflow-hidden">
+              <p className="text-label-sm font-semibold text-light-primary">{item.pct}٪</p>
+              <div dir="ltr" className="h-1 rounded-full bg-light-surface-container overflow-hidden">
                 <div
                   className="h-full bg-brand-teal rounded-full"
                   style={{ width: `${item.pct}%` }}
@@ -135,15 +141,15 @@ export function BookDetailPage() {
       {/* 4-Pillar Mode Switcher */}
       <div
         role="tablist"
-        aria-label="Learning modules"
+        aria-label="بخش‌های یادگیری کتاب"
         className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-light-surface-container"
       >
         {(
           [
-            ['listen', 'Listen', 'headphones'],
-            ['read', 'Read', 'menu_book'],
-            ['learn', 'Learn', 'record_voice_over'],
-            ['practice', 'Practice', 'quiz'],
+            ['listen', 'شنیدن', 'headphones'],
+            ['read', 'خواندن', 'menu_book'],
+            ['learn', 'آموزش', 'record_voice_over'],
+            ['practice', 'تمرین', 'quiz'],
           ] as const
         ).map(([key, label, icon]) => (
           <button
@@ -164,22 +170,22 @@ export function BookDetailPage() {
         ))}
       </div>
 
-      {/* PILLAR 1: LISTEN (English Audio) */}
+      {/* PILLAR 1: LISTEN */}
       {activeTab === 'listen' && (
         <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 space-y-4">
           <div>
-            <span className="text-label-sm font-semibold text-light-secondary uppercase tracking-wider">
-              1. Listen — English Narration
+            <span className="text-label-sm font-semibold text-light-secondary">
+              ۱. شنیدن — روایت صوتی انگلیسی
             </span>
             <h2 className="font-display text-title-lg text-light-primary mt-0.5">
-              Simplified English Audio Summary
+              خلاصه صوتی انگلیسی با گوینده استودیویی
             </h2>
             <p className="text-body-md text-light-on-surface-variant mt-1">
-              Natural narration with adjustable speed (0.75x–2x) and automatic resume.
+              قابلیت تنظیم سرعت پخش (۰.۷۵x تا ۲x) و ذخیره خودکار زمان توقف.
             </p>
           </div>
 
-          <div className="rounded-lg bg-light-surface-container-low p-4 space-y-4">
+          <div dir="ltr" className="rounded-lg bg-light-surface-container-low p-4 space-y-4">
             <div className="flex items-center justify-between font-mono text-label-sm text-light-on-surface-variant">
               <span>
                 {currentBook.id === book.id && trackType === 'english'
@@ -194,7 +200,7 @@ export function BookDetailPage() {
                 type="button"
                 onClick={() => skip(-10)}
                 className="w-10 h-10 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-primary"
-                aria-label="Back 10 seconds"
+                aria-label="۱۰ ثانیه عقب"
               >
                 <Icon name="replay_10" className="text-[24px]" />
               </button>
@@ -204,7 +210,7 @@ export function BookDetailPage() {
                   isPlayingThisEnglish ? togglePlay() : playBook(book, 'english', chapterIdx)
                 }
                 className="w-14 h-14 rounded-full bg-light-primary hover:bg-brand-navy text-white flex items-center justify-center"
-                aria-label={isPlayingThisEnglish ? 'Pause English audio' : 'Play English audio'}
+                aria-label={isPlayingThisEnglish ? 'توقف صوت انگلیسی' : 'پخش صوت انگلیسی'}
               >
                 <Icon
                   name={isPlayingThisEnglish ? 'pause' : 'play_arrow'}
@@ -216,7 +222,7 @@ export function BookDetailPage() {
                 type="button"
                 onClick={() => skip(10)}
                 className="w-10 h-10 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-primary"
-                aria-label="Forward 10 seconds"
+                aria-label="۱۰ ثانیه جلو"
               >
                 <Icon name="forward_10" className="text-[24px]" />
               </button>
@@ -242,15 +248,15 @@ export function BookDetailPage() {
         </section>
       )}
 
-      {/* PILLAR 2: READ (Interactive Transcript + Persian Dictionary) */}
+      {/* PILLAR 2: READ */}
       {activeTab === 'read' && chapter && (
         <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <span className="text-label-sm font-semibold text-light-secondary uppercase tracking-wider">
-                2. Read — Interactive Transcript
+              <span className="text-label-sm font-semibold text-light-secondary">
+                ۲. خواندن — متن تعاملی انگلیسی
               </span>
-              <h2 className="font-display text-title-lg text-light-primary mt-0.5">
+              <h2 dir="ltr" className="text-right font-english font-bold text-title-lg text-light-primary mt-0.5">
                 Ch. {chapter.number}: {chapter.title}
               </h2>
             </div>
@@ -258,7 +264,7 @@ export function BookDetailPage() {
               type="button"
               onClick={() => playBook(book, 'english', chapterIdx)}
               className="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0"
-              title="Listen while reading"
+              title="پخش صوت هم‌زمان با خواندن"
             >
               <Icon name="volume_up" className="text-[20px]" />
             </button>
@@ -277,14 +283,15 @@ export function BookDetailPage() {
                       : 'bg-light-surface-container text-light-on-surface-variant'
                   }`}
                 >
-                  Ch. {ch.number}
+                  فصل {ch.number}
                 </button>
               ))}
             </div>
           )}
 
           <p className="text-label-sm text-light-on-surface-variant bg-light-surface-container-low px-3 py-2 rounded-md">
-            Tip: Tap any underlined English word for IPA pronunciation, audio, and Persian translation.
+            نکته: روی هر واژه انگلیسی ضربه بزنید تا تلفظ صوتی، فونتیک و معنی فارسی آن نمایش داده
+            شود.
           </p>
 
           <InteractiveTranscript text={chapter.englishTranscript} bookTitle={book.title} />
@@ -294,28 +301,31 @@ export function BookDetailPage() {
             onClick={handleMarkChapterRead}
             className="w-full py-2.5 rounded-full border border-brand-teal text-light-secondary hover:bg-light-secondary-container/40 text-label-lg transition-colors duration-state"
           >
-            Mark Chapter {chapter.number} as read
+            ثبت پایان مطالعه فصل {chapter.number}
           </button>
         </section>
       )}
 
-      {/* PILLAR 3: LEARN (Bilingual Teaching Audio EN + FA) */}
+      {/* PILLAR 3: LEARN */}
       {activeTab === 'learn' && chapter && (
         <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 space-y-4">
           <div>
-            <span className="text-label-sm font-semibold text-light-secondary uppercase tracking-wider">
-              3. Learn — Bilingual Teaching (EN + FA)
+            <span className="text-label-sm font-semibold text-light-secondary">
+              ۳. آموزش — درس دوزبانه (فارسی + انگلیسی)
             </span>
             <h2 className="font-display text-title-lg text-light-primary mt-0.5">
-              English &amp; Persian Language Lesson
+              توضیح واژگان و ساختارهای کلیدی فصل
             </h2>
           </div>
 
           <div className="rounded-lg bg-light-primary text-white p-4 flex items-center justify-between gap-3">
             <div>
-              <p className="text-label-lg">Bilingual Teaching Audio</p>
-              <p className="text-label-sm text-white/75 font-mono">
-                {book.bilingualDuration} • Expressions &amp; Grammar
+              <p className="text-label-lg">فایل صوتی آموزش دوزبانه</p>
+              <p className="text-label-sm text-white/75">
+                <span dir="ltr" className="font-mono inline-block">
+                  {book.bilingualDuration}
+                </span>{' '}
+                • اصطلاحات و نکات گرامری
               </p>
             </div>
             <button
@@ -330,16 +340,12 @@ export function BookDetailPage() {
                 filled
                 className="text-[20px]"
               />
-              <span>{isPlayingThisBilingual ? 'Pause' : 'Play lesson'}</span>
+              <span>{isPlayingThisBilingual ? 'توقف' : 'پخش درس'}</span>
             </button>
           </div>
 
-          <div
-            dir="rtl"
-            lang="fa"
-            className="rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 p-4 space-y-1.5"
-          >
-            <p className="text-label-sm font-semibold text-light-secondary">توضیح فارسی فصل:</p>
+          <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 p-4 space-y-1.5">
+            <p className="text-label-sm font-semibold text-light-secondary">خلاصه آموزشی فصل:</p>
             <p className="text-[15px] leading-7 text-light-on-surface">
               {chapter.bilingualTeachingNotes.summaryFa}
             </p>
@@ -347,7 +353,7 @@ export function BookDetailPage() {
 
           <div className="space-y-2.5">
             <h3 className="font-display text-title-md text-light-primary">
-              Key Expressions &amp; Vocabulary
+              اصطلاحات و عبارات کلیدی
             </h3>
             {chapter.bilingualTeachingNotes.keyExpressions.map((exp) => (
               <div
@@ -355,33 +361,37 @@ export function BookDetailPage() {
                 className="rounded-md bg-light-surface-container-low p-3 border border-light-outline-variant/60 space-y-1"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="font-semibold text-light-primary">{exp.phrase}</span>
-                  <span dir="rtl" lang="fa" className="text-body-md font-semibold text-light-secondary">
+                  <span dir="ltr" className="font-english font-semibold text-light-primary">
+                    {exp.phrase}
+                  </span>
+                  <span className="text-body-md font-semibold text-light-secondary">
                     {exp.meaningFa}
                   </span>
                 </div>
-                <p className="text-label-sm italic text-light-on-surface-variant">“{exp.example}”</p>
+                <p dir="ltr" className="text-left font-english text-label-sm italic text-light-on-surface-variant">
+                  “{exp.example}”
+                </p>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* PILLAR 4: PRACTICE (Exercises & Tests) */}
+      {/* PILLAR 4: PRACTICE */}
       {activeTab === 'practice' && (
         <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-label-sm font-semibold text-light-secondary uppercase tracking-wider">
-                4. Practice — Exercises &amp; Tests
+              <span className="text-label-sm font-semibold text-light-secondary">
+                ۴. تمرین — آزمون درک مطلب و واژگان
               </span>
               <h2 className="font-display text-title-lg text-light-primary mt-0.5">
-                Check Your Understanding
+                میزان تسلط خود را بسنجید
               </h2>
             </div>
             {submitted && (
               <span className="font-mono text-mono-md px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                {correctCount}/{book.exercises.length}
+                {correctCount} از {book.exercises.length}
               </span>
             )}
           </div>
@@ -394,10 +404,10 @@ export function BookDetailPage() {
                   key={q.id}
                   className="rounded-lg bg-light-surface-container-low p-4 border border-light-outline-variant/60 space-y-2.5"
                 >
-                  <legend className="text-body-md font-semibold text-light-primary">
+                  <legend dir="ltr" className="text-left font-english text-body-md font-semibold text-light-primary w-full">
                     {qIdx + 1}. {q.prompt}
                   </legend>
-                  <div className="space-y-2">
+                  <div className="space-y-2" dir="ltr">
                     {q.options.map((opt, oIdx) => {
                       const isSelected = chosen === oIdx;
                       const isCorrect = oIdx === q.correctIndex;
@@ -418,7 +428,7 @@ export function BookDetailPage() {
                           type="button"
                           disabled={submitted}
                           onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: oIdx }))}
-                          className={`w-full text-left px-3.5 py-2.5 rounded-md border text-body-md transition-colors duration-state ${stateClass}`}
+                          className={`w-full text-left font-english px-3.5 py-2.5 rounded-md border text-body-md transition-colors duration-state ${stateClass}`}
                         >
                           {opt}
                         </button>
@@ -428,12 +438,12 @@ export function BookDetailPage() {
 
                   {submitted && (
                     <div className="pt-2 space-y-1 text-label-sm">
-                      <p className="text-light-on-surface-variant">{q.explanation}</p>
                       {q.explanationFa && (
-                        <p dir="rtl" lang="fa" className="text-light-secondary font-medium">
-                          {q.explanationFa}
-                        </p>
+                        <p className="text-light-secondary font-medium">{q.explanationFa}</p>
                       )}
+                      <p dir="ltr" className="text-left font-english text-light-on-surface-variant">
+                        {q.explanation}
+                      </p>
                     </div>
                   )}
                 </fieldset>
@@ -448,7 +458,7 @@ export function BookDetailPage() {
               disabled={Object.keys(answers).length < book.exercises.length}
               className="w-full py-3 rounded-full bg-light-primary hover:bg-brand-navy disabled:opacity-45 text-light-on-primary text-label-lg transition-colors duration-state"
             >
-              Check answers
+              بررسی پاسخ‌ها
             </button>
           ) : (
             <button
@@ -459,7 +469,7 @@ export function BookDetailPage() {
               }}
               className="w-full py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-light-primary text-label-lg"
             >
-              Repeat exercise
+              تکرار آزمون
             </button>
           )}
         </section>

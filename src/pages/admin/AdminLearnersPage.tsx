@@ -3,6 +3,13 @@ import { api } from '../../api/client';
 import { Icon } from '../../components/Icon';
 import type { Learner } from '../../types/domain';
 
+const PLAN_FA: Record<Learner['plan'], string> = {
+  'Annual Pass': 'اشتراک سالانه',
+  Monthly: 'اشتراک ماهانه',
+  '7-Day Trial': 'دوره آزمایشی ۷ روزه',
+  Free: 'رایگان',
+};
+
 export function AdminLearnersPage() {
   const [learners, setLearners] = useState<Learner[]>([]);
   const [planFilter, setPlanFilter] = useState<'ALL' | 'Annual Pass' | 'Monthly' | '7-Day Trial'>(
@@ -61,9 +68,9 @@ export function AdminLearnersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-headline-md text-light-primary">Learners Directory</h1>
+          <h1 className="font-display text-headline-md text-light-primary">فهرست زبان‌آموزان</h1>
           <p className="text-body-md text-light-on-surface-variant mt-1">
-            Review registered learners, subscription status, study activity, and account access.
+            مشاهده زبان‌آموزان ثبت‌نام‌شده، وضعیت اشتراک، فعالیت هفتگی و کنترل دسترسی حساب.
           </p>
         </div>
 
@@ -73,7 +80,7 @@ export function AdminLearnersPage() {
           className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-label-lg text-light-primary shrink-0"
         >
           <Icon name="download" className="text-[19px] text-brand-teal" />
-          <span>Export CSV</span>
+          <span>خروجی اکسل (CSV)</span>
         </button>
       </div>
 
@@ -82,10 +89,10 @@ export function AdminLearnersPage() {
           <div className="flex flex-wrap gap-2">
             {(
               [
-                ['ALL', `All (${learners.length})`],
-                ['Annual Pass', 'Annual Pass'],
-                ['Monthly', 'Monthly'],
-                ['7-Day Trial', '7-Day Trial'],
+                ['ALL', `همه (${learners.length})`],
+                ['Annual Pass', 'اشتراک سالانه'],
+                ['Monthly', 'اشتراک ماهانه'],
+                ['7-Day Trial', 'دوره آزمایشی ۷ روزه'],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -105,14 +112,14 @@ export function AdminLearnersPage() {
 
           <search className="w-full md:w-64">
             <label htmlFor="learners-search" className="sr-only">
-              Search learners
+              جستجوی زبان‌آموز
             </label>
             <input
               id="learners-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search name, phone, or email…"
+              placeholder="جستجوی نام، موبایل یا ایمیل…"
               className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low px-4 py-1.5 text-body-md focus:bg-white focus:border-brand-teal focus:ring-0"
             />
           </search>
@@ -121,18 +128,18 @@ export function AdminLearnersPage() {
         <div
           tabIndex={0}
           role="region"
-          aria-label="Registered learners table"
+          aria-label="جدول زبان‌آموزان"
           className="learningo-table-wrapper"
         >
-          <table className="w-full text-left border-collapse">
+          <table className="w-full text-right border-collapse">
             <thead>
               <tr className="bg-light-surface-container-low border-b border-light-outline-variant/60 text-label-sm text-light-on-surface-variant">
-                <th className="py-3 px-4 font-semibold">Learner</th>
-                <th className="py-3 px-4 font-semibold">Plan</th>
-                <th className="py-3 px-4 font-semibold">Level &amp; Streak</th>
-                <th className="py-3 px-4 font-semibold">Weekly Study</th>
-                <th className="py-3 px-4 font-semibold">Status</th>
-                <th className="py-3 px-4 font-semibold text-right">Action</th>
+                <th className="py-3 px-4 font-semibold">زبان‌آموز</th>
+                <th className="py-3 px-4 font-semibold">پلن اشتراک</th>
+                <th className="py-3 px-4 font-semibold">سطح و استمرار</th>
+                <th className="py-3 px-4 font-semibold">مطالعه هفتگی</th>
+                <th className="py-3 px-4 font-semibold">وضعیت</th>
+                <th className="py-3 px-4 font-semibold text-left">عملیات</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-light-surface-container text-body-md">
@@ -140,40 +147,42 @@ export function AdminLearnersPage() {
                 <tr key={learner.id} className="hover:bg-light-surface-container-low/50">
                   <td className="py-3.5 px-4">
                     <p className="font-semibold text-light-primary">{learner.name}</p>
-                    <p className="font-mono text-label-sm text-light-on-surface-variant">
+                    <p dir="ltr" className="text-right font-mono text-label-sm text-light-on-surface-variant">
                       {learner.phone}
                     </p>
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
-                    <span className="font-mono text-label-sm font-semibold px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary">
-                      {learner.plan}
+                    <span className="text-label-sm font-semibold px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary">
+                      {PLAN_FA[learner.plan]}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 whitespace-nowrap font-mono text-label-sm">
-                    <span className="text-light-secondary font-semibold">{learner.level}</span> •{' '}
-                    {learner.streakDays}d streak
+                  <td className="py-3.5 px-4 whitespace-nowrap text-label-sm">
+                    <span dir="ltr" className="font-mono text-light-secondary font-semibold">
+                      {learner.level}
+                    </span>{' '}
+                    • {learner.streakDays} روز متوالی
                   </td>
-                  <td className="py-3.5 px-4 whitespace-nowrap font-mono text-label-sm text-light-on-surface-variant">
-                    {learner.minutesThisWeek} min • {learner.booksCompleted} books
+                  <td className="py-3.5 px-4 whitespace-nowrap text-label-sm text-light-on-surface-variant">
+                    {learner.minutesThisWeek} دقیقه • {learner.booksCompleted} کتاب
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
                     <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-semibold capitalize ${
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-semibold ${
                         learner.status === 'active'
                           ? 'bg-light-secondary-container/70 text-light-on-secondary-container'
                           : 'bg-light-error-container text-light-on-error-container'
                       }`}
                     >
-                      {learner.status}
+                      {learner.status === 'active' ? 'فعال' : 'غیرفعال'}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 whitespace-nowrap text-right">
+                  <td className="py-3.5 px-4 whitespace-nowrap text-left">
                     <button
                       type="button"
                       onClick={() => toggleStatus(learner)}
                       className="px-3 py-1 rounded-full border border-light-outline-variant hover:border-brand-teal text-label-sm font-semibold text-light-primary"
                     >
-                      {learner.status === 'active' ? 'Deactivate' : 'Activate'}
+                      {learner.status === 'active' ? 'غیرفعال‌سازی' : 'فعال‌سازی'}
                     </button>
                   </td>
                 </tr>

@@ -13,7 +13,7 @@ import type {
   Transaction,
 } from '../types/domain';
 
-const STORAGE_KEY = 'learningo_demo_db_v3';
+const STORAGE_KEY = 'learningo_demo_db_v4';
 
 interface DemoDb {
   books: ContentItem[];

@@ -12,7 +12,7 @@ export interface AuthUser {
 
 const DEMO_LEARNER: AuthUser = {
   id: 'lrn-1',
-  name: 'Ali Mohammadi',
+  name: 'علی محمدی',
   phone: '+98 912 345 6789',
   email: 'ali.mohammadi@example.com',
   role: 'learner',
@@ -22,7 +22,7 @@ const DEMO_LEARNER: AuthUser = {
 
 const DEMO_ADMIN: AuthUser = {
   id: 'adm-1',
-  name: 'HamidReza Ashkiyan',
+  name: 'حمیدرضا اشکیان',
   phone: '+98 912 000 0001',
   email: 'admin@learningoapp.com',
   role: 'admin',
@@ -30,7 +30,7 @@ const DEMO_ADMIN: AuthUser = {
   level: 'B2',
 };
 
-const AUTH_KEY = 'learningo_auth_user_v1';
+const AUTH_KEY = 'learningo_auth_user_v2';
 
 interface AuthContextValue {
   user: AuthUser | null;

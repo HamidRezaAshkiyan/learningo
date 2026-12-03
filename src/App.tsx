@@ -13,6 +13,7 @@ import { AdminSubscriptionsPage } from './pages/admin/AdminSubscriptionsPage';
 import { AudiobooksPage } from './pages/app/AudiobooksPage';
 import { BookDetailPage } from './pages/app/BookDetailPage';
 import { BooksPage } from './pages/app/BooksPage';
+import { InstallAppPage } from './pages/app/InstallAppPage';
 import { LibraryPage } from './pages/app/LibraryPage';
 import { ProfilePage } from './pages/app/ProfilePage';
 import { LandingPage } from './pages/LandingPage';
@@ -36,9 +37,10 @@ export default function App() {
                 <Route path="books" element={<BooksPage />} />
                 <Route path="books/:id" element={<BookDetailPage />} />
                 <Route path="profile" element={<ProfilePage />} />
+                <Route path="install" element={<InstallAppPage />} />
               </Route>
 
-              {/* Admin Panel — Shared 256px Sidebar Shell Wired to API */}
+              {/* Admin Panel — Shared 256px Right Sidebar Shell (RTL) Wired to API */}
               <Route path="/admin" element={<AdminShell />}>
                 <Route index element={<AdminOverviewPage />} />
                 <Route path="books" element={<AdminOverviewPage catalogOnly />} />

@@ -44,22 +44,22 @@ export function AudiobooksPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-headline-lg-mobile text-light-primary">Listen</h1>
+        <h1 className="font-display text-headline-lg-mobile text-light-primary">شنیدن</h1>
         <Link
           to={`/app/books/${currentBook.id}`}
           className="inline-flex items-center gap-1 text-label-sm font-semibold text-light-secondary hover:underline"
         >
           <Icon name="menu_book" className="text-[16px]" />
-          <span>Open transcript</span>
+          <span>مشاهده متن کتاب</span>
         </Link>
       </div>
 
       {/* Main Studio Player Card */}
       <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 space-y-5">
-        {/* Track Mode Switcher: English Narration vs Bilingual Teaching (EN+FA) */}
+        {/* Track Mode Switcher */}
         <div
           role="tablist"
-          aria-label="Audio track type"
+          aria-label="نوع فایل صوتی"
           className="grid grid-cols-2 p-1 rounded-full bg-light-surface-container"
         >
           <button
@@ -73,7 +73,7 @@ export function AudiobooksPage() {
                 : 'text-light-on-surface-variant'
             }`}
           >
-            English Audio
+            صوت انگلیسی
           </button>
           <button
             type="button"
@@ -86,7 +86,7 @@ export function AudiobooksPage() {
                 : 'text-light-on-surface-variant'
             }`}
           >
-            Bilingual EN + FA
+            آموزش دوزبانه (فارسی + EN)
           </button>
         </div>
 
@@ -94,20 +94,21 @@ export function AudiobooksPage() {
         <div className="flex flex-col items-center text-center space-y-3">
           <BookCover book={currentBook} size="lg" className="shadow-sm" />
           <div>
-            <h2 className="font-display text-headline-md text-light-primary">
+            <h2 dir="ltr" className="font-english font-bold text-headline-md text-light-primary">
               {currentBook.title}
             </h2>
             <p className="text-body-md text-light-on-surface-variant">
-              {currentBook.author} • {currentChapter ? `Ch. ${currentChapter.number}: ${currentChapter.title}` : currentBook.level}
+              {currentBook.author} •{' '}
+              {currentChapter ? `فصل ${currentChapter.number}` : currentBook.level}
             </p>
           </div>
         </div>
 
-        {/* Scrubber */}
-        <div className="space-y-1.5">
+        {/* Scrubber (always LTR for media timeline) */}
+        <div dir="ltr" className="space-y-1.5">
           <input
             type="range"
-            aria-label="Audio playback position"
+            aria-label="نوار پیشرفت پخش صوت"
             min={0}
             max={Math.max(1, duration)}
             value={Math.floor(currentTime)}
@@ -125,28 +126,26 @@ export function AudiobooksPage() {
           </div>
         </div>
 
-        {/* Transport Controls */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="relative">
-            <select
-              aria-label="Playback speed"
-              value={playbackRate}
-              onChange={(e) => setPlaybackRate(Number(e.target.value) as typeof playbackRate)}
-              className="font-mono text-label-sm font-semibold rounded-full border border-light-outline-variant bg-light-surface-container-low pl-3 pr-7 py-1.5 text-light-primary focus:border-brand-teal focus:ring-0"
-            >
-              {PLAYBACK_SPEEDS.map((spd) => (
-                <option key={spd} value={spd}>
-                  {spd}x
-                </option>
-              ))}
-            </select>
-          </div>
+        {/* Transport Controls (LTR media layout so rewind is left, forward is right) */}
+        <div dir="ltr" className="flex items-center justify-between gap-2">
+          <select
+            aria-label="سرعت پخش"
+            value={playbackRate}
+            onChange={(e) => setPlaybackRate(Number(e.target.value) as typeof playbackRate)}
+            className="font-mono text-label-sm font-semibold rounded-full border border-light-outline-variant bg-light-surface-container-low pl-3 pr-7 py-1.5 text-light-primary focus:border-brand-teal focus:ring-0"
+          >
+            {PLAYBACK_SPEEDS.map((spd) => (
+              <option key={spd} value={spd}>
+                {spd}x
+              </option>
+            ))}
+          </select>
 
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => skip(-10)}
-              aria-label="Rewind 10 seconds"
+              aria-label="۱۰ ثانیه به عقب"
               className="w-11 h-11 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-primary transition-colors duration-state"
             >
               <Icon name="replay_10" className="text-[26px]" />
@@ -155,7 +154,7 @@ export function AudiobooksPage() {
             <button
               type="button"
               onClick={togglePlay}
-              aria-label={isPlaying ? 'Pause' : 'Play'}
+              aria-label={isPlaying ? 'توقف' : 'پخش'}
               className="w-14 h-14 rounded-full bg-light-primary hover:bg-brand-navy text-white flex items-center justify-center shadow-sm transition-transform duration-state active:scale-95"
             >
               <Icon name={isPlaying ? 'pause' : 'play_arrow'} filled className="text-[32px]" />
@@ -164,7 +163,7 @@ export function AudiobooksPage() {
             <button
               type="button"
               onClick={() => skip(10)}
-              aria-label="Forward 10 seconds"
+              aria-label="۱۰ ثانیه به جلو"
               className="w-11 h-11 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-primary transition-colors duration-state"
             >
               <Icon name="forward_10" className="text-[26px]" />
@@ -174,8 +173,8 @@ export function AudiobooksPage() {
           <button
             type="button"
             onClick={() => toggleOfflineBook(currentBook.id)}
-            aria-label={isDownloaded ? 'Remove offline download' : 'Download for offline listening'}
-            title={isDownloaded ? 'Downloaded for offline listening' : 'Download offline'}
+            aria-label={isDownloaded ? 'حذف از دانلودهای آفلاین' : 'دانلود برای گوش دادن آفلاین'}
+            title={isDownloaded ? 'ذخیره‌شده برای پخش آفلاین' : 'دانلود آفلاین'}
             className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-state ${
               isDownloaded
                 ? 'bg-light-secondary-container text-light-on-secondary-container'
@@ -189,25 +188,23 @@ export function AudiobooksPage() {
         {/* Chapter Switcher */}
         {currentBook.chapters.length > 1 && (
           <div className="pt-3 border-t border-light-surface-container space-y-2">
-            <p className="text-label-sm font-semibold text-light-on-surface-variant">Chapters</p>
+            <p className="text-label-sm font-semibold text-light-on-surface-variant">فصل‌ها</p>
             <div className="space-y-1.5">
               {currentBook.chapters.map((ch, idx) => (
                 <button
                   key={ch.id}
                   type="button"
                   onClick={() => setChapterIndex(idx)}
-                  className={`w-full text-left px-3 py-2 rounded-md text-body-md flex items-center justify-between transition-colors duration-state ${
+                  className={`w-full text-right px-3 py-2 rounded-md text-body-md flex items-center justify-between transition-colors duration-state ${
                     idx === chapterIndex
                       ? 'bg-light-secondary-container/50 text-light-primary font-semibold'
                       : 'hover:bg-light-surface-container-low text-light-on-surface-variant'
                   }`}
                 >
-                  <span className="truncate">
+                  <span dir="ltr" className="truncate font-english">
                     {ch.number}. {ch.title}
                   </span>
-                  <span className="font-mono text-label-sm shrink-0 ml-2">
-                    {ch.durationMinutes}m
-                  </span>
+                  <span className="text-label-sm shrink-0 mr-2">{ch.durationMinutes} دقیقه</span>
                 </button>
               ))}
             </div>
@@ -217,7 +214,7 @@ export function AudiobooksPage() {
 
       {/* Audiobooks For You */}
       <section className="space-y-3">
-        <h2 className="font-display text-title-lg text-light-primary">Audiobooks for you</h2>
+        <h2 className="font-display text-title-lg text-light-primary">کتاب‌های صوتی پیشنهادی</h2>
         <div className="space-y-2.5">
           {books.map((book) => {
             const active = book.id === currentBook.id;
@@ -226,7 +223,7 @@ export function AudiobooksPage() {
                 key={book.id}
                 type="button"
                 onClick={() => playBook(book, trackType, 0)}
-                className={`w-full text-left rounded-lg p-3 flex items-center gap-3 border transition-colors duration-state ${
+                className={`w-full text-right rounded-lg p-3 flex items-center gap-3 border transition-colors duration-state ${
                   active
                     ? 'bg-light-surface-container-lowest border-brand-teal'
                     : 'bg-light-surface-container-lowest border-light-outline-variant/80 hover:border-light-primary'
@@ -235,18 +232,27 @@ export function AudiobooksPage() {
                 <BookCover book={book} size="xs" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-light-surface-container text-light-secondary">
+                    <span
+                      dir="ltr"
+                      className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-light-surface-container text-light-secondary"
+                    >
                       {book.level}
                     </span>
                     <span className="text-label-sm text-light-on-surface-variant truncate">
                       {book.author}
                     </span>
                   </div>
-                  <p className="font-display text-title-md text-light-primary truncate mt-0.5">
+                  <p
+                    dir="ltr"
+                    className="text-right font-english font-bold text-title-md text-light-primary truncate mt-0.5"
+                  >
                     {book.title}
                   </p>
-                  <p className="font-mono text-label-sm text-light-on-surface-variant">
-                    {book.audioDuration} • {book.chaptersCount} ch
+                  <p className="text-label-sm text-light-on-surface-variant">
+                    <span dir="ltr" className="font-mono inline-block">
+                      {book.audioDuration}
+                    </span>{' '}
+                    • {book.chaptersCount} فصل
                   </p>
                 </div>
                 <span className="w-9 h-9 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-primary shrink-0">

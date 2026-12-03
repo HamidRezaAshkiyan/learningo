@@ -12,7 +12,7 @@ export function AdminSettingsPage() {
   }, []);
 
   if (!settings) {
-    return <p className="text-body-md text-light-on-surface-variant">Loading settings…</p>;
+    return <p className="text-body-md text-light-on-surface-variant">در حال بارگذاری تنظیمات…</p>;
   }
 
   const handleSave = async (e: React.FormEvent) => {
@@ -29,16 +29,16 @@ export function AdminSettingsPage() {
     <form onSubmit={handleSave} className="space-y-6 max-w-4xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-headline-md text-light-primary">Platform Settings</h1>
+          <h1 className="font-display text-headline-md text-light-primary">تنظیمات پلتفرم</h1>
           <p className="text-body-md text-light-on-surface-variant mt-1">
-            Configure Iranian Shetab payment gateways, SMS OTP authentication, and maintenance mode.
+            پیکربندی درگاه پرداخت شتاب، احراز هویت پیامکی و حالت تعمیر و نگهداری.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           {savedToast && (
             <span className="text-label-sm font-semibold text-light-secondary bg-light-secondary-container/60 px-3 py-1.5 rounded-full">
-              Settings saved!
+              تنظیمات ذخیره شد!
             </span>
           )}
           <button
@@ -46,21 +46,19 @@ export function AdminSettingsPage() {
             disabled={saving}
             className="px-5 py-2.5 rounded-full bg-light-primary hover:bg-brand-navy text-light-on-primary text-label-lg"
           >
-            {saving ? 'Saving…' : 'Save settings'}
+            {saving ? 'در حال ذخیره…' : 'ذخیره تنظیمات'}
           </button>
         </div>
       </div>
 
       {/* Subscription & Shetab Payment */}
       <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 space-y-4">
-        <h2 className="font-display text-title-lg text-light-primary">
-          Subscription &amp; Shetab Payment
-        </h2>
+        <h2 className="font-display text-title-lg text-light-primary">اشتراک و پرداخت شتاب</h2>
 
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="set-gateway" className="block text-label-lg mb-1">
-              Iranian Payment Gateway
+              درگاه پرداخت ایرانی
             </label>
             <select
               id="set-gateway"
@@ -73,17 +71,18 @@ export function AdminSettingsPage() {
               }
               className="w-full rounded-md border border-light-outline-variant px-3 py-2 text-body-md"
             >
-              <option value="ZarinPal">ZarinPal (v4 API)</option>
-              <option value="IDPay">IDPay</option>
-              <option value="Zibal">Zibal</option>
+              <option value="ZarinPal">زرین‌پال (ZarinPal v4)</option>
+              <option value="IDPay">آیدی‌پی (IDPay)</option>
+              <option value="Zibal">زیبال (Zibal)</option>
             </select>
           </div>
           <div>
             <label htmlFor="set-trial" className="block text-label-lg mb-1">
-              Free Trial Duration (Days)
+              مدت دوره تست رایگان (روز)
             </label>
             <input
               id="set-trial"
+              dir="ltr"
               type="number"
               min={0}
               max={30}
@@ -91,7 +90,7 @@ export function AdminSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, freeTrialDays: Number(e.target.value) })
               }
-              className="w-full rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
+              className="w-full text-left rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
             />
           </div>
         </div>
@@ -99,24 +98,26 @@ export function AdminSettingsPage() {
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="set-merchant" className="block text-label-lg mb-1">
-              Merchant ID
+              کد پذیرنده (Merchant ID)
             </label>
             <input
               id="set-merchant"
+              dir="ltr"
               value={settings.merchantId}
               onChange={(e) => setSettings({ ...settings, merchantId: e.target.value })}
-              className="w-full rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
+              className="w-full text-left rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
             />
           </div>
           <div>
             <label htmlFor="set-callback" className="block text-label-lg mb-1">
-              Verification Callback URL
+              آدرس بازگشت (Callback URL)
             </label>
             <input
               id="set-callback"
+              dir="ltr"
               value={settings.callbackUrl}
               onChange={(e) => setSettings({ ...settings, callbackUrl: e.target.value })}
-              className="w-full rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
+              className="w-full text-left rounded-md border border-light-outline-variant px-3 py-2 font-mono text-body-md"
             />
           </div>
         </div>
@@ -125,12 +126,12 @@ export function AdminSettingsPage() {
       {/* Authentication */}
       <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 space-y-4">
         <h2 className="font-display text-title-lg text-light-primary">
-          Authentication (SMS &amp; Google)
+          احراز هویت (پیامک و گوگل)
         </h2>
 
         <div>
           <label htmlFor="set-sms" className="block text-label-lg mb-1">
-            SMS OTP Provider (Iran)
+            سرویس‌دهنده پیامک (OTP)
           </label>
           <select
             id="set-sms"
@@ -143,9 +144,9 @@ export function AdminSettingsPage() {
             }
             className="w-full sm:w-72 rounded-md border border-light-outline-variant px-3 py-2 text-body-md"
           >
-            <option value="Kavenegar">Kavenegar</option>
-            <option value="SMS.ir">SMS.ir</option>
-            <option value="Melipayamak">Melipayamak</option>
+            <option value="Kavenegar">کاوه‌نگار (Kavenegar)</option>
+            <option value="SMS.ir">اس‌ام‌اس دات آی‌آر (SMS.ir)</option>
+            <option value="Melipayamak">ملی‌پیامک (Melipayamak)</option>
           </select>
         </div>
 
@@ -157,7 +158,7 @@ export function AdminSettingsPage() {
               onChange={(e) => setSettings({ ...settings, smsOtpEnabled: e.target.checked })}
               className="rounded border-light-outline-variant text-brand-teal focus:ring-brand-teal"
             />
-            <span>Enable Iranian mobile SMS OTP login</span>
+            <span>فعال‌سازی ورود با کد پیامکی موبایل</span>
           </label>
           <label className="flex items-center gap-2.5 text-body-md cursor-pointer">
             <input
@@ -166,7 +167,7 @@ export function AdminSettingsPage() {
               onChange={(e) => setSettings({ ...settings, googleOAuthEnabled: e.target.checked })}
               className="rounded border-light-outline-variant text-brand-teal focus:ring-brand-teal"
             />
-            <span>Enable Google OAuth sign-in</span>
+            <span>فعال‌سازی ورود با حساب گوگل</span>
           </label>
         </div>
       </section>
@@ -174,9 +175,9 @@ export function AdminSettingsPage() {
       {/* Maintenance Mode */}
       <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-title-lg text-light-primary">Maintenance Mode</h2>
+          <h2 className="font-display text-title-lg text-light-primary">حالت تعمیر و نگهداری</h2>
           <p className="text-body-md text-light-on-surface-variant mt-0.5">
-            Temporarily pause learner access while performing database backups or audio migrations.
+            محدودسازی موقت دسترسی زبان‌آموزان هنگام به‌روزرسانی پایگاه‌داده یا فایل‌های صوتی.
           </p>
         </div>
         <button
@@ -190,7 +191,7 @@ export function AdminSettingsPage() {
               : 'border border-light-error text-light-error hover:bg-light-error-container/40'
           }`}
         >
-          {settings.maintenanceMode ? 'Maintenance active' : 'Enable maintenance'}
+          {settings.maintenanceMode ? 'حالت تعمیر فعال است' : 'فعال‌سازی حالت تعمیر'}
         </button>
       </section>
     </form>

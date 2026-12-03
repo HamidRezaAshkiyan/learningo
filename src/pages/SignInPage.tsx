@@ -17,7 +17,7 @@ export function SignInPage() {
     e.preventDefault();
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 10) {
-      setError('Please enter a valid Iranian mobile number (e.g. +98 912 345 6789).');
+      setError('لطفاً شماره موبایل معتبر وارد کنید (مثلاً 09123456789).');
       return;
     }
     setError('');
@@ -41,7 +41,7 @@ export function SignInPage() {
     e.preventDefault();
     const code = otp.join('');
     if (code.length !== 6) {
-      setError('Enter the 6-digit SMS verification code (demo code: 123456).');
+      setError('کد تایید ۶ رقمی را وارد کنید (کد دمو: 123456).');
       return;
     }
     setError('');
@@ -66,11 +66,14 @@ export function SignInPage() {
           to="/"
           className="inline-flex items-center gap-1.5 text-label-lg text-light-on-surface-variant hover:text-light-primary"
         >
-          <Icon name="arrow_back" className="text-[18px]" />
-          <span>Back to home</span>
+          <Icon name="arrow_forward" className="text-[18px]" />
+          <span>بازگشت به صفحه اصلی</span>
         </Link>
-        <Link to="/admin" className="text-label-sm text-light-secondary font-semibold hover:underline">
-          Admin CMS
+        <Link
+          to="/admin"
+          className="text-label-sm text-light-secondary font-semibold hover:underline"
+        >
+          پنل مدیریت
         </Link>
       </header>
 
@@ -80,11 +83,9 @@ export function SignInPage() {
             <div className="flex justify-center">
               <Logo className="h-8" />
             </div>
-            <h1 className="font-display text-headline-md text-light-primary">
-              Sign in to Learningo
-            </h1>
+            <h1 className="font-display text-headline-md text-light-primary">ورود به لرنینگو</h1>
             <p className="text-body-md text-light-on-surface-variant">
-              Continue your daily English reading, audiobooks, and saved Persian flashcards.
+              مطالعه روزانه انگلیسی، کتاب‌های صوتی و فلش‌کارت‌های فارسی خود را ادامه دهید.
             </p>
           </div>
 
@@ -95,30 +96,32 @@ export function SignInPage() {
                   htmlFor="phone-input"
                   className="block text-label-lg text-light-on-surface mb-1.5"
                 >
-                  Mobile number (Iran)
+                  شماره موبایل
                 </label>
-                <div className="relative">
-                  <input
-                    id="phone-input"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+98 912 345 6789"
-                    aria-invalid={Boolean(error)}
-                    aria-describedby="phone-help"
-                    className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-body-lg text-light-on-surface focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
-                  />
-                </div>
+                <input
+                  id="phone-input"
+                  name="phone"
+                  type="tel"
+                  dir="ltr"
+                  autoComplete="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+98 912 345 6789"
+                  aria-invalid={Boolean(error)}
+                  aria-describedby="phone-help"
+                  className="w-full text-left rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-body-lg text-light-on-surface focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
+                />
                 <p id="phone-help" className="mt-1.5 text-label-sm text-light-on-surface-variant">
-                  We’ll send a 6-digit SMS code via Kavenegar.
+                  کد تایید ۶ رقمی از طریق پیامک برای شما ارسال می‌شود.
                 </p>
               </div>
 
               {error && (
-                <p role="alert" className="text-body-md text-light-error bg-light-error-container/50 rounded px-3 py-2">
+                <p
+                  role="alert"
+                  className="text-body-md text-light-error bg-light-error-container/50 rounded px-3 py-2"
+                >
                   {error}
                 </p>
               )}
@@ -128,27 +131,31 @@ export function SignInPage() {
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary hover:bg-brand-navy text-light-on-primary text-label-lg transition-colors duration-state"
               >
                 <Icon name="sms" className="text-[19px]" />
-                <span>Send SMS code</span>
+                <span>ارسال کد تایید</span>
               </button>
             </form>
           ) : (
             <form onSubmit={handleVerifyOtp} className="space-y-4" noValidate>
-              <div className="flex items-center justify-between text-body-md">
+              <div className="flex items-center justify-between text-body-md gap-2">
                 <span className="text-light-on-surface-variant">
-                  Code sent to <strong className="font-mono text-light-primary">{phone}</strong>
+                  کد به{' '}
+                  <strong dir="ltr" className="inline-block font-mono text-light-primary">
+                    {phone}
+                  </strong>{' '}
+                  ارسال شد
                 </span>
                 <button
                   type="button"
                   onClick={() => setStep('phone')}
-                  className="text-label-sm text-light-secondary font-semibold hover:underline"
+                  className="text-label-sm text-light-secondary font-semibold hover:underline shrink-0"
                 >
-                  Change number
+                  تغییر شماره
                 </button>
               </div>
 
               <fieldset>
                 <legend className="text-label-lg text-light-on-surface mb-2">
-                  Enter 6-digit verification code
+                  کد تایید ۶ رقمی را وارد کنید
                 </legend>
                 <div className="grid grid-cols-6 gap-2" dir="ltr">
                   {otp.map((digit, idx) => (
@@ -158,7 +165,7 @@ export function SignInPage() {
                       type="text"
                       inputMode="numeric"
                       maxLength={1}
-                      aria-label={`Digit ${idx + 1}`}
+                      aria-label={`رقم ${idx + 1}`}
                       value={digit}
                       onChange={(e) => handleOtpChange(idx, e.target.value)}
                       className="w-full h-12 text-center font-mono text-title-lg rounded-md border border-light-outline-variant bg-light-surface-container-low focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
@@ -166,12 +173,16 @@ export function SignInPage() {
                   ))}
                 </div>
                 <p className="mt-2 text-label-sm text-light-on-surface-variant">
-                  MVP Demo tip: pre-filled with <span className="font-mono font-semibold">123456</span>.
+                  راهنمای دمو: کد <span className="font-mono font-semibold">123456</span> به‌صورت
+                  پیش‌فرض پر شده است.
                 </p>
               </fieldset>
 
               {error && (
-                <p role="alert" className="text-body-md text-light-error bg-light-error-container/50 rounded px-3 py-2">
+                <p
+                  role="alert"
+                  className="text-body-md text-light-error bg-light-error-container/50 rounded px-3 py-2"
+                >
                   {error}
                 </p>
               )}
@@ -181,14 +192,14 @@ export function SignInPage() {
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary hover:bg-brand-navy text-light-on-primary text-label-lg transition-colors duration-state"
               >
                 <Icon name="verified_user" className="text-[19px]" />
-                <span>Verify &amp; sign in</span>
+                <span>تایید و ورود</span>
               </button>
             </form>
           )}
 
           <div className="relative flex items-center py-1">
             <div className="flex-grow border-t border-light-outline-variant" />
-            <span className="mx-3 text-label-sm text-light-outline">or</span>
+            <span className="mx-3 text-label-sm text-light-outline">یا</span>
             <div className="flex-grow border-t border-light-outline-variant" />
           </div>
 
@@ -198,13 +209,13 @@ export function SignInPage() {
             className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-label-lg text-light-on-surface transition-colors duration-state"
           >
             <Icon name="account_circle" className="text-[20px] text-brand-navy" />
-            <span>Continue with Google</span>
+            <span>ورود با حساب گوگل</span>
           </button>
 
           {/* Product Demo Quick Access */}
           <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 p-3.5 space-y-2">
             <p className="text-label-sm font-semibold text-light-on-surface-variant">
-              Product Demo Quick Access
+              ورود سریع نسخه دمو محصول
             </p>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -212,14 +223,14 @@ export function SignInPage() {
                 onClick={handleGoogle}
                 className="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm font-semibold text-light-primary hover:border-brand-teal"
               >
-                Learner App →
+                وب‌اپ زبان‌آموز ←
               </button>
               <button
                 type="button"
                 onClick={handleDemoAdmin}
                 className="px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm font-semibold text-light-secondary hover:border-brand-teal"
               >
-                Admin Panel →
+                پنل مدیریت ←
               </button>
             </div>
           </div>
@@ -227,7 +238,7 @@ export function SignInPage() {
       </main>
 
       <footer className="text-center text-label-sm text-light-outline pb-2">
-        By signing in you agree to Learningo’s Terms &amp; Privacy Policy.
+        ورود شما به معنای پذیرش قوانین و حریم خصوصی لرنینگو است.
       </footer>
     </div>
   );

@@ -5,36 +5,36 @@ import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 
 const NAV_ITEMS = [
-  { to: '/admin', label: 'Overview', icon: 'dashboard', end: true },
-  { to: '/admin/books', label: 'Books & Audio', icon: 'library_books', end: false },
-  { to: '/admin/subscriptions', label: 'Subscriptions', icon: 'payments', end: false },
-  { to: '/admin/learners', label: 'Learners', icon: 'group', end: false },
-  { to: '/admin/settings', label: 'Settings', icon: 'settings', end: false },
+  { to: '/admin', label: 'نمای کلی', icon: 'dashboard', end: true },
+  { to: '/admin/books', label: 'کتاب‌ها و صوت', icon: 'library_books', end: false },
+  { to: '/admin/subscriptions', label: 'اشتراک‌ها', icon: 'payments', end: false },
+  { to: '/admin/learners', label: 'زبان‌آموزان', icon: 'group', end: false },
+  { to: '/admin/settings', label: 'تنظیمات', icon: 'settings', end: false },
 ];
 
 export function AdminShell() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-light-surface-container-lowest border-r border-light-outline-variant/80">
+    <div className="flex flex-col h-full bg-light-surface-container-lowest border-l border-light-outline-variant/80">
       <div className="h-16 px-5 border-b border-light-outline-variant/60 flex items-center justify-between gap-2">
         <Link to="/" className="flex items-center gap-2 min-w-0">
           <Logo className="h-6" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-light-primary text-light-on-primary">
-            ADMIN
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-light-primary text-light-on-primary">
+            مدیریت
           </span>
         </Link>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(false)}
           className="lg:hidden p-1.5 rounded-md text-light-on-surface-variant"
-          aria-label="Close sidebar"
+          aria-label="بستن منو"
         >
           <Icon name="close" />
         </button>
       </div>
 
-      <nav aria-label="Admin navigation" className="flex-1 p-3 space-y-1">
+      <nav aria-label="منوی مدیریت" className="flex-1 p-3 space-y-1">
         {NAV_ITEMS.map((item) => (
           <NavLink
             key={item.to}
@@ -58,14 +58,16 @@ export function AdminShell() {
       <div className="p-4 border-t border-light-outline-variant/60 space-y-2.5">
         <div className="rounded-md bg-light-surface-container-low px-3 py-2 text-[11px] font-mono text-light-on-surface-variant flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-brand-teal shrink-0" />
-          <span className="truncate">{getApiModeLabel()}</span>
+          <span dir="ltr" className="truncate">
+            {getApiModeLabel()}
+          </span>
         </div>
         <Link
           to="/app"
           className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-label-sm font-semibold text-light-primary transition-colors duration-state"
         >
           <Icon name="smartphone" className="text-[17px] text-brand-teal" />
-          <span>Open Learner App</span>
+          <span>مشاهده وب‌اپ زبان‌آموز</span>
         </Link>
       </div>
     </div>
@@ -73,7 +75,7 @@ export function AdminShell() {
 
   return (
     <div className="min-h-screen bg-light-background text-light-on-background flex">
-      {/* Desktop Persistent 256px Sidebar */}
+      {/* Desktop Persistent 256px Right Sidebar (RTL) */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
         {sidebarContent}
       </aside>
@@ -84,7 +86,7 @@ export function AdminShell() {
           <div className="w-64 max-w-[80vw] h-full">{sidebarContent}</div>
           <button
             type="button"
-            aria-label="Close navigation backdrop"
+            aria-label="بستن منو"
             className="flex-1 bg-black/40"
             onClick={() => setMobileMenuOpen(false)}
           />
@@ -97,14 +99,14 @@ export function AdminShell() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="p-2 -ml-2 rounded-md text-light-primary"
-            aria-label="Open admin menu"
+            className="p-2 -mr-2 rounded-md text-light-primary"
+            aria-label="باز کردن منوی مدیریت"
           >
             <Icon name="menu" />
           </button>
           <Logo className="h-6" />
           <Link to="/app" className="text-label-sm font-semibold text-light-secondary">
-            App
+            وب‌اپ
           </Link>
         </header>
 
