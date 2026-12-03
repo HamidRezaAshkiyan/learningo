@@ -20,7 +20,7 @@ export function ProfilePage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="max-w-2xl mx-auto space-y-5">
       {/* User Header Card */}
       <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center gap-4">
         <div className="w-14 h-14 rounded-full bg-light-primary text-light-on-primary font-display text-headline-md flex items-center justify-center shrink-0">

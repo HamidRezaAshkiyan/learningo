@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
+import { ThemeLangToggle } from '../components/ThemeLangToggle';
 import { useAuth } from '../context/AuthContext';
 
 export function SignInPage() {
@@ -69,12 +70,15 @@ export function SignInPage() {
           <Icon name="arrow_forward" className="text-[18px]" />
           <span>بازگشت به صفحه اصلی</span>
         </Link>
-        <Link
-          to="/admin"
-          className="text-label-sm text-light-secondary font-semibold hover:underline"
-        >
-          پنل مدیریت
-        </Link>
+        <div className="flex items-center gap-2">
+          <ThemeLangToggle compact />
+          <Link
+            to="/admin"
+            className="text-label-sm text-light-secondary font-semibold hover:underline"
+          >
+            پنل مدیریت
+          </Link>
+        </div>
       </header>
 
       <main className="max-w-md w-full mx-auto my-8">

@@ -5,6 +5,7 @@ import { BookCover } from '../../components/BookCover';
 import { Icon } from '../../components/Icon';
 import { CATEGORIES } from '../../data/seed';
 import type { CefrLevel, Chapter, ContentItem, PublicationStatus } from '../../types/domain';
+import { readImageAsDataUrl } from '../../utils/imageUpload';
 
 export function AdminEditTitlePage() {
   const { id } = useParams<{ id: string }>();
@@ -276,6 +277,48 @@ export function AdminEditTitlePage() {
             <div className="flex justify-center">
               <BookCover book={book} size="lg" />
             </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="edit-cover-file"
+                className="w-full cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low hover:border-brand-teal text-label-sm font-semibold text-light-primary transition-colors"
+              >
+                <Icon name="upload" className="text-[18px] text-brand-teal" />
+                <span>تغییر / آپلود تصویر جلد</span>
+              </label>
+              <input
+                id="edit-cover-file"
+                type="file"
+                accept="image/*"
+                className="sr-only"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const dataUrl = await readImageAsDataUrl(file);
+                  setBook({ ...book, coverUrl: dataUrl });
+                }}
+              />
+
+              <input
+                type="url"
+                dir="ltr"
+                value={book.coverUrl && !book.coverUrl.startsWith('data:') ? book.coverUrl : ''}
+                onChange={(e) => setBook({ ...book, coverUrl: e.target.value || undefined })}
+                placeholder="یا لینک مستقیم تصویر (https://...)"
+                className="w-full text-left rounded-md border border-light-outline-variant px-3 py-1.5 text-label-sm"
+              />
+
+              {book.coverUrl && (
+                <button
+                  type="button"
+                  onClick={() => setBook({ ...book, coverUrl: undefined })}
+                  className="w-full py-1.5 rounded-full text-label-sm text-light-error hover:bg-light-error-container/40"
+                >
+                  حذف تصویر جلد سفارشی
+                </button>
+              )}
+            </div>
+
             <Link
               to={`/app/books/${book.id}`}
               className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full border border-light-outline-variant hover:border-brand-teal text-label-lg text-light-primary"

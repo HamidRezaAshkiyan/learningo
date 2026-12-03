@@ -5,6 +5,7 @@ import { BookCover } from '../../components/BookCover';
 import { Icon } from '../../components/Icon';
 import { CATEGORIES } from '../../data/seed';
 import type { CefrLevel, ContentType } from '../../types/domain';
+import { readImageAsDataUrl } from '../../utils/imageUpload';
 
 const GRADIENT_PRESETS: [string, string][] = [
   ['#002B6B', '#006B5D'],
@@ -33,6 +34,7 @@ export function AdminNewTitlePage() {
     'در این فصل با ایده اصلی کتاب و واژگان کلیدی انگلیسی آن آشنا می‌شویم.'
   );
   const [coverGradient, setCoverGradient] = useState<[string, string]>(GRADIENT_PRESETS[0]);
+  const [coverUrl, setCoverUrl] = useState<string>('');
   const [hasAudio, setHasAudio] = useState(true);
   const [hasBilingualTeaching, setHasBilingualTeaching] = useState(true);
   const [hasExercises, setHasExercises] = useState(true);
@@ -54,6 +56,7 @@ export function AdminNewTitlePage() {
       pages,
       coverGradient,
       coverAccent: '#6EF5DE',
+      coverUrl: coverUrl.trim() || undefined,
       hasAudio,
       hasEbook: true,
       hasBilingualTeaching,
@@ -330,9 +333,53 @@ export function AdminNewTitlePage() {
                   contentType,
                   coverGradient,
                   coverAccent: '#6EF5DE',
+                  coverUrl: coverUrl.trim() || undefined,
                 }}
               />
             </div>
+
+            {/* Upload Cover Image File */}
+            <div className="space-y-2">
+              <label
+                htmlFor="new-cover-file"
+                className="w-full cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low hover:border-brand-teal text-label-sm font-semibold text-light-primary transition-colors"
+              >
+                <Icon name="upload" className="text-[18px] text-brand-teal" />
+                <span>آپلود تصویر جلد از دستگاه</span>
+              </label>
+              <input
+                id="new-cover-file"
+                type="file"
+                accept="image/*"
+                className="sr-only"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const dataUrl = await readImageAsDataUrl(file);
+                  setCoverUrl(dataUrl);
+                }}
+              />
+
+              <input
+                type="url"
+                dir="ltr"
+                value={coverUrl.startsWith('data:') ? '' : coverUrl}
+                onChange={(e) => setCoverUrl(e.target.value)}
+                placeholder="یا لینک مستقیم تصویر (https://...)"
+                className="w-full text-left rounded-md border border-light-outline-variant px-3 py-1.5 text-label-sm"
+              />
+
+              {coverUrl && (
+                <button
+                  type="button"
+                  onClick={() => setCoverUrl('')}
+                  className="w-full py-1.5 rounded-full text-label-sm text-light-error hover:bg-light-error-container/40"
+                >
+                  حذف تصویر جلد سفارشی
+                </button>
+              )}
+            </div>
+
             <div className="flex items-center justify-center gap-2 pt-1">
               {GRADIENT_PRESETS.map((grad, idx) => (
                 <button

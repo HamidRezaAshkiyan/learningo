@@ -3,39 +3,46 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 import { getApiModeLabel } from '../api/client';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
-
-const NAV_ITEMS = [
-  { to: '/admin', label: 'نمای کلی', icon: 'dashboard', end: true },
-  { to: '/admin/books', label: 'کتاب‌ها و صوت', icon: 'library_books', end: false },
-  { to: '/admin/subscriptions', label: 'اشتراک‌ها', icon: 'payments', end: false },
-  { to: '/admin/learners', label: 'زبان‌آموزان', icon: 'group', end: false },
-  { to: '/admin/settings', label: 'تنظیمات', icon: 'settings', end: false },
-];
+import { ThemeLangToggle } from '../components/ThemeLangToggle';
+import { usePreferences } from '../context/PreferencesContext';
 
 export function AdminShell() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t, isRtl } = usePreferences();
+
+  const navItems = [
+    { to: '/admin', label: t('نمای کلی', 'Overview'), icon: 'dashboard', end: true },
+    { to: '/admin/books', label: t('کتاب‌ها و صوت', 'Books & Audio'), icon: 'library_books', end: false },
+    { to: '/admin/subscriptions', label: t('اشتراک‌ها', 'Subscriptions'), icon: 'payments', end: false },
+    { to: '/admin/learners', label: t('زبان‌آموزان', 'Learners'), icon: 'group', end: false },
+    { to: '/admin/settings', label: t('تنظیمات', 'Settings'), icon: 'settings', end: false },
+  ];
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-light-surface-container-lowest border-l border-light-outline-variant/80">
-      <div className="h-16 px-5 border-b border-light-outline-variant/60 flex items-center justify-between gap-2">
+    <div
+      className={`flex flex-col h-full bg-light-surface-container-lowest ${
+        isRtl ? 'border-l' : 'border-r'
+      } border-light-outline-variant/80`}
+    >
+      <div className="h-20 px-5 border-b border-light-outline-variant/60 flex items-center justify-between gap-2">
         <Link to="/" className="flex items-center gap-2 min-w-0">
-          <Logo className="h-6" />
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-light-primary text-light-on-primary">
-            مدیریت
+          <Logo className="h-8" />
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-light-primary text-light-on-primary shrink-0">
+            {t('مدیریت', 'ADMIN')}
           </span>
         </Link>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(false)}
           className="lg:hidden p-1.5 rounded-md text-light-on-surface-variant"
-          aria-label="بستن منو"
+          aria-label="Close menu"
         >
           <Icon name="close" />
         </button>
       </div>
 
-      <nav aria-label="منوی مدیریت" className="flex-1 p-3 space-y-1">
-        {NAV_ITEMS.map((item) => (
+      <nav aria-label={t('منوی مدیریت', 'Admin navigation')} className="flex-1 p-3 space-y-1">
+        {navItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
@@ -55,7 +62,10 @@ export function AdminShell() {
         ))}
       </nav>
 
-      <div className="p-4 border-t border-light-outline-variant/60 space-y-2.5">
+      <div className="p-4 border-t border-light-outline-variant/60 space-y-3">
+        <div className="flex justify-center">
+          <ThemeLangToggle compact />
+        </div>
         <div className="rounded-md bg-light-surface-container-low px-3 py-2 text-[11px] font-mono text-light-on-surface-variant flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-brand-teal shrink-0" />
           <span dir="ltr" className="truncate">
@@ -64,10 +74,10 @@ export function AdminShell() {
         </div>
         <Link
           to="/app"
-          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-label-sm font-semibold text-light-primary transition-colors duration-state"
+          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-label-sm font-semibold text-light-primary transition-colors"
         >
           <Icon name="smartphone" className="text-[17px] text-brand-teal" />
-          <span>مشاهده وب‌اپ زبان‌آموز</span>
+          <span>{t('مشاهده وب‌اپ زبان‌آموز', 'Open Learner App')}</span>
         </Link>
       </div>
     </div>
@@ -75,7 +85,7 @@ export function AdminShell() {
 
   return (
     <div className="min-h-screen bg-light-background text-light-on-background flex">
-      {/* Desktop Persistent 256px Right Sidebar (RTL) */}
+      {/* Desktop Persistent 256px Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
         {sidebarContent}
       </aside>
@@ -86,7 +96,7 @@ export function AdminShell() {
           <div className="w-64 max-w-[80vw] h-full">{sidebarContent}</div>
           <button
             type="button"
-            aria-label="بستن منو"
+            aria-label="Close menu"
             className="flex-1 bg-black/40"
             onClick={() => setMobileMenuOpen(false)}
           />
@@ -95,19 +105,17 @@ export function AdminShell() {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="lg:hidden sticky top-0 z-30 h-14 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 flex items-center justify-between">
+        <header className="lg:hidden sticky top-0 z-30 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="p-2 -mr-2 rounded-md text-light-primary"
-            aria-label="باز کردن منوی مدیریت"
+            className="p-2 rounded-md text-light-primary"
+            aria-label="Open menu"
           >
             <Icon name="menu" />
           </button>
-          <Logo className="h-6" />
-          <Link to="/app" className="text-label-sm font-semibold text-light-secondary">
-            وب‌اپ
-          </Link>
+          <Logo className="h-8" />
+          <ThemeLangToggle compact />
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
