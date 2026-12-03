@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  }
+
+  [lang='fa'] {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+  }
+}
+
+/* Accessible responsive table wrapper (Modern Web Guidance) */
+.learningo-table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+/* Smooth custom range slider for audio players */
+input[type='range'].learningo-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].learningo-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+}
+
+input[type='range'].learningo-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #00b29d;
+  border: 2px solid #ffffff;
+  margin-top: -5px;
+  box-shadow: 0 1px 4px rgba(0, 24, 66, 0.25);
+  transition: transform 120ms ease-out;
+}
+
+input[type='range'].learningo-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Native dialog backdrop */
+dialog.learningo-dialog::backdrop {
+  background: rgba(0, 24, 66, 0.45);
+}
