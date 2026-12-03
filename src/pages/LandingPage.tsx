@@ -167,6 +167,9 @@ export function LandingPage() {
             <a href="#faq" className="hover:text-light-primary transition-colors">
               {t('سوالات متداول', 'FAQ')}
             </a>
+            <Link to="/about" className="hover:text-light-primary transition-colors">
+              {t('درباره ما', 'About')}
+            </Link>
             <Link to="/admin" className="hover:text-light-primary transition-colors">
               {t('پنل مدیریت', 'Admin')}
             </Link>
@@ -641,6 +644,9 @@ export function LandingPage() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-5 text-label-lg text-light-on-surface-variant">
+            <Link to="/about" className="hover:text-light-primary">
+              {t('درباره لرنینگو', 'About Learningo')}
+            </Link>
             <Link to="/app" className="hover:text-light-primary">
               {t('وب‌اپ', 'Web App')}
             </Link>

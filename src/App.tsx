@@ -17,6 +17,7 @@ import { BooksPage } from './pages/app/BooksPage';
 import { InstallAppPage } from './pages/app/InstallAppPage';
 import { LibraryPage } from './pages/app/LibraryPage';
 import { ProfilePage } from './pages/app/ProfilePage';
+import { AboutPage } from './pages/AboutPage';
 import { LandingPage } from './pages/LandingPage';
 import { SignInPage } from './pages/SignInPage';
 
@@ -30,6 +31,7 @@ export default function App() {
               <Routes>
                 {/* Public Routes */}
                 <Route path="/" element={<LandingPage />} />
+                <Route path="/about" element={<AboutPage />} />
                 <Route path="/signin" element={<SignInPage />} />
 
                 {/* Responsive Web App (Full-width Desktop + Mobile Bottom Nav Shell) */}
